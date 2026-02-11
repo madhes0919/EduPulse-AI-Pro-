@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlus AI Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1 class="logo-stylish">EduPlus <span>AI</span></h1>
+    </header>
+
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-ellipsis-v"></i>
+    </button>
+
+    <div class="app-container">
+        <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class="fas fa-brain"></i></div>
+                <div class="logo-text">EduPlus <span>AI</span></div>
+            </div>
+            <nav class="nav-menu">
+                <button onclick="showPage('chat')" id="btn-chat" class="nav-item active">
+                    <i class="fas fa-comment-dots"></i>
+                    <span class="menu-label">EduPlus Chat</span>
+                </button>
+                <button onclick="showPage('summary')" id="btn-summary" class="nav-item">
+                    <i class="fas fa-file-alt"></i>
+                    <span class="menu-label">Summary Hub</span>
+                </button>
+                <button onclick="showPage('quiz')" id="btn-quiz" class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span class="menu-label">Exam Mode</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section id="page-chat" class="page active">
+                <div class="glass-card">
+                    <div class="card-header"><h3><i class="fas fa-robot"></i> AI Assistant</h3></div>
+                    <div id="chatBox" class="chat-area">
+                        <div class="msg bot">Hii! I'm EduPlus AI. Your chat is working perfectly d. How can I help? ✨</div>
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chatInput" placeholder="Ask your doubt and press Enter...">
+                        <button id="sendBtn" onclick="handleSend()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-summary" class="page">
+                <div class="glass-card">
+                    <div class="card-header"><h3><i class="fas fa-file-signature"></i> Comprehensive Summary</h3></div>
+                    <textarea id="summaryTextInput" placeholder="Paste your text here or upload a file..."></textarea>
+                    <div id="summaryContent" class="display-area">Summary will appear here...</div>
+                    <div class="footer-actions">
+                        <label for="fileInput" class="upload-btn">
+                            <i class="fas fa-plus"></i>
+                            <input type="file" id="fileInput" accept=".txt" hidden>
+                        </label>
+                        <span id="fileName" class="file-name">No file chosen</span>
+                        <button class="primary-btn" onclick="processAI('summary')">Analyze Content</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-quiz" class="page">
+                <div class="glass-card">
+                    <div class="card-header"><h3><i class="fas fa-graduation-cap"></i> Knowledge Test</h3></div>
+                    <div id="quizContainer" class="display-area">Generate a quiz from your notes.</div>
+                    <div class="footer-actions">
+                        <button id="startQuizBtn" class="primary-btn" onclick="processAI('quiz')">Generate Questions</button>
+                        <button id="submitQuizBtn" class="primary-btn" style="display:none;" onclick="calculateScore()">Submit Quiz</button>
+                    </div>
+                    <div id="scoreDisplay" class="score-pill" style="display:none;"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
